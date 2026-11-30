@@ -3,10 +3,15 @@ on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  probe:
+  probe-ubuntu:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - run: |
-          echo "probe ok: $(date -u +%H:%M:%S) $(uname -s)"
-          echo "runner: ${RUNNER_NAME:-none} ${RUNNER_OS:-} ${RUNNER_ARCH:-}"
+      - run: echo "ubuntu probe ok"
+  probe-windows:
+    runs-on: windows-latest
+    steps:
+      - run: echo "windows probe ok"
+  probe-macos:
+    runs-on: macos-13
+    steps:
+      - run: echo "macos-13 probe ok"
