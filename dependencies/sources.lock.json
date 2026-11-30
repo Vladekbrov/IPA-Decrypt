@@ -27,8 +27,8 @@
       "path": "apps/macos/ThirdPartySource/libzip",
       "revision": "1.11.4",
       "license": "BSD-3-Clause",
-      "tree_sha256": "3d1b7a3a626add72bf12465dc9fb7ec109bd33ebfa6729e8d5a74b125f25a5b2",
-      "files": 916,
+      "tree_sha256": "b747174983f1d135700eb2b0c2021c83af70e9ffd4e6ce15c8f5f8faeacee710",
+      "files": 907,
       "excluded": []
     },
     {
