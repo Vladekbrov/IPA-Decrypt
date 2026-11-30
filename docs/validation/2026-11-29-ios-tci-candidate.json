@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "candidate": {
+    "platform": "ios",
+    "version": "1.1.1",
+    "build": "10",
+    "sha256": "69bdb37811a67e97223714cafafd1e1546dd5fe6dd33469f31a45f2c903a84ba",
+    "backend": "tci"
+  },
+  "checks": {
+    "offline_source_suite": "passed",
+    "release_input_tests": 3,
+    "installation_bundle_tests": 9,
+    "source_trees_verified": 9,
+    "locked_inputs_verified": 14,
+    "denied_dynamic_executable_memory": {
+      "method": "Darwin per-process mmap/mprotect fault injection; not an iOS kernel sandbox",
+      "denial_canary": "passed",
+      "arm64_memory_hooks_nested_repeated_execution": "passed",
+      "native_jit_negative_control": "failed as expected",
+      "framework_request_tests": 36,
+      "kbsync": "passed; 212 bytes",
+      "amd_no_account_provisioning": "passed; 10 headers",
+      "sap_fixed_text_signature": "passed; 501 bytes"
+    },
+    "device_and_simulator_native_libraries": "built",
+    "device_full_app": "built; package structural checks passed",
+    "simulator_full_app": "built and installed preserving app data",
+    "simulator_no_account_sap": {
+      "os": "26.3.1",
+      "result": "passed",
+      "response": {
+        "backend": "tci"
+      }
+    },
+    "user_reported_webkit_probe": {
+      "probe": "0.1.0",
+      "os": "18.1.1",
+      "environment": "iAppVM",
+      "backend": "webkit-wasm",
+      "sap_mode": "legacy",
+      "stage": "sap-sign-legacy",
+      "result": "passed",
+      "elapsed_seconds": 7
+    }
+  },
+  "pending": [
+    "iAppVM full app login, verification code, historical versions, download and decryption",
+    "physical TrollStore device acceptance",
+    "container memory and performance acceptance"
+  ],
+  "scope": "No real account credentials used in automated checks; WebKit probe result is distinct from full App compatibility."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "https://updates.cdn-apple.com/2026FallFCS/59241290-5d51-4ca8-9df4-31624b9a4eac/UniversalMac_27.0.1_26A434_Restore.ipsw",
+  "profile": "macOS 27.0.1 (26A434), ARM64 compact profile v5",
+  "files": [
+    {
+      "name": "AppleMediaServices",
+      "size": 14813888,
+      "sha256": "95f4558aa2c0ccd9f96ed479e336b630b46bf4b4e0baabc1c1ac8c7d55e21ab4"
+    },
+    {
+      "name": "commerce",
+      "size": 2735088,
+      "sha256": "c4b2088dd39aeb353f59cb57597902e8317aec66ae7da0414b03c5f932771343"
+    },
+    {
+      "name": "adid",
+      "size": 3047808,
+      "sha256": "43419a206c28bc93ecb8884256088d18306a0a462350f83adbced8e60a94e390"
+    },
+    {
+      "name": "CoreFP",
+      "size": 30764976,
+      "sha256": "afbc123e688a822d980d5816cc2b52f69fde669d1dca92cf85627e1cbee587f6"
+    },
+    {
+      "name": "CoreFP.icxs",
+      "size": 7365344,
+      "sha256": "cb8f55330ec567da3e692dab5f5388bed0312dd9093340477c5759078cc2aa7b"
+    },
+    {
+      "name": "fairplayd",
+      "size": 17389744,
+      "sha256": "1e58d37e9602dd0ca5e24b14762063b6c310248b4d3a94272771d815e4ea1784"
+    },
+    {
+      "name": "FairPlayIOKit",
+      "size": 2132320,
+      "sha256": "47452960ec010d3a80b02cceec73a65f8a9758850fd0fb7b2fdac7a5d1b81025"
+    }
+  ]
+}

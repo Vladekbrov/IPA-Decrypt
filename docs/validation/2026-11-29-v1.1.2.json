@@ -1,0 +1,42 @@
+{
+  "release": "v1.1.2",
+  "ios": {
+    "version": "1.0.6",
+    "build": "7",
+    "minimum_os": "16.0",
+    "native_device_and_simulator_rebuild": "passed; locked snapshots",
+    "device_release_build_and_package": "passed",
+    "runtime_preflight_regression": {
+      "page_sizes": [
+        4096,
+        16384
+      ],
+      "modified_pages_before_rx": "passed",
+      "repeat_write_execute_cycle": "passed",
+      "allocation_and_each_protection_denial": "passed; controlled failure and mapping release",
+      "ubsan": "passed",
+      "asan": "unavailable on local host; sanitizer startup deadlocked before main, process terminated"
+    },
+    "runtime_execution": {
+      "system": "iOS 26.3 Simulator",
+      "bridge_operation": "runtime-check",
+      "result": "passed; empty success JSON response after actual ARM64 instruction execution and register verification; repeated run passed",
+      "network_and_accounts": "not used"
+    }
+  },
+  "checks": {
+    "offline_synthetic_suite": "passed",
+    "dependency_lock_verification": "passed"
+  },
+  "issue": "https://github.com/Re13orn/IPA-Decrypt/issues/3",
+  "limits": [
+    "Reported iPhone 16 Pro Max / iOS 27.0.1 signing environment remains untested.",
+    "Reporter states LCSign UDID certificate signing without JIT. This is context, not an independently reproduced permission result.",
+    "The change rejects unsupported executable-memory environments before starting the engine. It does not grant permissions or prove login compatibility.",
+    "Native runtime failures beyond the preflighted memory transition path remain outside this validation."
+  ],
+  "macos": {
+    "version": "1.1.0",
+    "status": "unchanged; asset retained under v1.1.0"
+  }
+}

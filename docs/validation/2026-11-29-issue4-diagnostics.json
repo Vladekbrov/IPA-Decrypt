@@ -1,0 +1,49 @@
+{
+  "status": "diagnostic candidate; not a compatibility fix",
+  "ios_version": "1.1.1",
+  "ios_build": "9",
+  "issue": "https://github.com/Re13orn/IPA-Decrypt/issues/4",
+  "native_rebuild": "passed; locked device and simulator snapshots",
+  "checks": {
+    "memory_preflight": "passed; same dirty-page W/RX cycles retained, stage/errno/page-size added, injected denials and cleanup checked",
+    "go_sap_diagnostic_classification": "passed; actual bridge classifier, allowlisted stages and numeric HTTP codes only",
+    "swift_error_presentation": "passed; legacy SAP fallback, specific stages and raw suffix exclusion",
+    "localization": "passed; 930 English entries",
+    "offline_synthetic_suite": "passed",
+    "ios_release_build": "passed",
+    "unsigned_package_structural_check": "passed"
+  },
+  "live_no_account_checks": {
+    "host_cold_asset_load": "passed in approximately 71 seconds with isolated empty HOME",
+    "host_sap_setup_and_synthetic_signature": "passed",
+    "simulator": "iOS 26.3; independent local.ipadecrypt.sapcheck harness",
+    "simulator_sap_check": "passed; bridge returned {}; current Apple bag, assets, guest session, SAP certificate/setup and fixed test-payload signature; no Apple ID/password used"
+  },
+  "limits": [
+    "No iOS 17.0 TrollStore physical device is currently available.",
+    "The reported login/sap account attempt was not repeated; its specific failing substage is not established.",
+    "No automatic JIT activation, entitlement change or removal of preflight protection.",
+    "The existing public release is unchanged."
+  ],
+  "user_reported_followup": {
+    "source": "Maintainer-provided screenshots and qualified report; not independently repeated with an account by the coding agent",
+    "vphone": {
+      "system": "iOS 26.1.0",
+      "result": "User reports login appears to work; account selection visible. Full download/decryption workflow not established."
+    },
+    "simulator": {
+      "system": "iOS 26.3",
+      "result": "User reports login appears to work; account selection visible. Independent no-account SAP check is separately recorded above."
+    },
+    "iAppVM": {
+      "result": "Local preflight rejected the current process before account verification",
+      "diagnostic": "login/unicorn-executable-memory phase=5 errno=13 page=16384",
+      "interpretation": "First dirty-page RX transition and subsequent RW transition passed; second dirty-page RX transition returned EACCES. This identifies the failing transition, not the underlying signing/debug/container configuration.",
+      "version_and_host_os": "Not provided; do not generalize to all iAppVM versions or configurations."
+    },
+    "native_TrollStore_device": {
+      "result": "not tested",
+      "issue4_status": "Physical-device compatibility remains unresolved"
+    }
+  }
+}

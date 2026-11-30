@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-29",
+  "trigger": {
+    "environment": "iAppVM",
+    "previous_candidate_build": "10",
+    "reported_diagnostic": "login/provisioning-assets",
+    "cause_scope": "Native resource resolution was not bundled; exact underlying download/filesystem failure was not available from the previous diagnostic."
+  },
+  "candidate": {
+    "version": "1.1.1",
+    "build": "11",
+    "sha256": "92786d4aa16d0efcea209d0252539f724b8c7b2339a412c4771d525fce6f7e60",
+    "artifact": "dist/iappvm-bundled-assets/IPA-Decrypt-iOS-1.1.1-build11-unsigned.ipa",
+    "backend": "tci",
+    "native_assets": 7
+  },
+  "checks": {
+    "host_bundled_resource_load": {
+      "result": "passed",
+      "home": "unavailable-host",
+      "temporary_directory": "unavailable-host/tmp",
+      "network_resolver": "not used by bundled path"
+    },
+    "native_resource_package_tests": 3,
+    "installation_bundle_tests": 9,
+    "go_assets_package": "passed",
+    "redacted_diagnostic_classifier": "passed",
+    "source_suite": "passed",
+    "ios_device_full_app": "built",
+    "ios_simulator_full_app": "built and installed with separate validation identifier",
+    "simulator_cold_native_check": {
+      "os": "26.3.1",
+      "bundle_identifier": "local.ipadecrypt.nativebundledcheck",
+      "existing_app_data": "new independent sandbox",
+      "operations": [
+        "assets-check",
+        "provisioning-check",
+        "sap-check"
+      ],
+      "responses": [
+        {
+          "backend": "tci"
+        },
+        {
+          "backend": "tci"
+        },
+        {
+          "backend": "tci"
+        }
+      ],
+      "elapsed_seconds": 6,
+      "account_authentication": false
+    },
+    "final_ipa": {
+      "platform": "ios",
+      "version": "1.1.1",
+      "minimum_os": "16.0",
+      "runtime_hashes_verified": 7,
+      "native_apple_assets_verified": 7,
+      "mach_o_checked": 1,
+      "device_helpers_excluded_from_host_link_check": 0,
+      "result": "passed-structural-installation-check",
+      "scope": "Bundle resource/dependency checks, not independent hardware or account acceptance"
+    },
+    "native_resource_archive_unchanged_by_xcode": true
+  },
+  "pending": [
+    "Full iAppVM historical versions, download and decryption",
+    "Original issue #3 LCSign physical device acceptance",
+    "Original issue #4 TrollStore iOS 17.0 acceptance"
+  ],
+  "limitations": "Simulator no-account provisioning success is distinct from physical container full account acceptance.",
+  "maintainer_acceptance": {
+    "reported": "2026-11-29",
+    "environment": "iAppVM",
+    "candidate": "iOS 1.1.1 (11)",
+    "login": "passed, maintainer reported",
+    "exact_device_and_iappvm_version": "not provided",
+    "scope": "Login only; downloads and decryption were not included in this confirmation."
+  }
+}

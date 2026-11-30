@@ -1,0 +1,143 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -468,7 +468,9 @@
+             OUTPUT_FILE ${CMAKE_BINARY_DIR}/tricore-softmmu/config-target.h
+         )
+     endif()
++    set(UNICORN_TARGET_ARCH "tci")
+     add_compile_options(
++        -DCONFIG_TCG_INTERPRETER
+         ${UNICORN_CFLAGS}
+         -I${CMAKE_CURRENT_SOURCE_DIR}/qemu/tcg/${UNICORN_TARGET_ARCH}
+         -D_GNU_SOURCE
+@@ -503,6 +505,7 @@
+ 
+     qemu/tcg/optimize.c
+     qemu/tcg/tcg.c
++    qemu/tcg/tci.c
+     qemu/tcg/tcg-op.c
+     qemu/tcg/tcg-op-gvec.c
+     qemu/tcg/tcg-op-vec.c
+--- a/qemu/include/exec/exec-all.h
++++ b/qemu/include/exec/exec-all.h
+@@ -392,7 +392,10 @@
+ void tb_exec_unlock(struct uc_struct*);
+ 
+ /* GETPC is the true target of the return instruction that we'll execute.  */
+-#ifdef _MSC_VER
++#if defined(CONFIG_TCG_INTERPRETER)
++extern __thread uintptr_t tci_tb_ptr;
++# define GETPC() tci_tb_ptr
++#elif defined(_MSC_VER)
+ #include <intrin.h>
+ # define GETPC() (uintptr_t)_ReturnAddress()
+ #else
+--- a/qemu/include/tcg/tcg-apple-jit.h
++++ b/qemu/include/tcg/tcg-apple-jit.h
+@@ -30,7 +30,7 @@
+ #include "stdbool.h"
+ #include "qemu/compiler.h"
+ 
+-#if defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) && (defined(__arm__) || defined(__aarch64__))
++#if !defined(CONFIG_TCG_INTERPRETER) && defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) && (defined(__arm__) || defined(__aarch64__))
+ 
+ // Returns the S3_6_c15_c1_5 register's value
+ // Taken from
+@@ -104,7 +104,7 @@
+ #endif
+ 
+ 
+-#if defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) && (defined(__arm__) || defined(__aarch64__))
++#if !defined(CONFIG_TCG_INTERPRETER) && defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) && (defined(__arm__) || defined(__aarch64__))
+ 
+ /* write protect enable = write disable */
+ static inline void jit_write_protect(int enabled)
+--- a/qemu/accel/tcg/translate-all.c
++++ b/qemu/accel/tcg/translate-all.c
+@@ -855,9 +855,11 @@
+     }
+ #endif
+ 
++#if !defined(CONFIG_TCG_INTERPRETER)
+     if (qemu_mprotect_rwx(buf, size)) {
+         abort();
+     }
++#endif
+     qemu_madvise(buf, size, QEMU_MADV_HUGEPAGE);
+ 
+     return buf;
+@@ -1019,11 +1021,11 @@
+ static inline void *alloc_code_gen_buffer(struct uc_struct *uc)
+ {
+     TCGContext *tcg_ctx = uc->tcg_ctx;
+-    int prot = PROT_WRITE | PROT_READ | PROT_EXEC;
++    int prot = PROT_WRITE | PROT_READ;
+     int flags = MAP_PRIVATE | MAP_ANONYMOUS;
+     size_t size = tcg_ctx->code_gen_buffer_size;
+     void *buf;
+-#ifdef USE_MAP_JIT
++#if defined(USE_MAP_JIT) && !defined(CONFIG_TCG_INTERPRETER)
+     flags |= MAP_JIT;
+ #endif
+     buf = mmap(NULL, size, prot, flags, -1, 0);
+@@ -1706,7 +1708,7 @@
+     int gen_code_size, search_size, max_insns;
+ 
+     assert_memory_lock();
+-#ifdef HAVE_PTHREAD_JIT_PROTECT
++#if defined(HAVE_PTHREAD_JIT_PROTECT) && !defined(CONFIG_TCG_INTERPRETER)
+     tb_exec_unlock(cpu->uc);
+ #endif
+     phys_pc = get_page_addr_code(env, pc);
+@@ -2172,7 +2174,7 @@
+ }
+ 
+ 
+-#if defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) && (defined(__arm__) || defined(__aarch64__))
++#if !defined(CONFIG_TCG_INTERPRETER) && defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) && (defined(__arm__) || defined(__aarch64__))
+ static bool tb_exec_is_locked(struct uc_struct *uc)
+ {
+     return uc->current_executable;
+--- a/uc.c
++++ b/uc.c
+@@ -35,7 +35,7 @@
+ static uc_err uc_snapshot(uc_engine *uc);
+ static uc_err uc_restore_latest_snapshot(uc_engine *uc);
+ 
+-#if defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) &&                 \
++#if !defined(CONFIG_TCG_INTERPRETER) && defined(__APPLE__) && defined(HAVE_PTHREAD_JIT_PROTECT) &&                 \
+     (defined(__arm__) || defined(__aarch64__))
+ static void save_jit_state(uc_engine *uc)
+ {
+--- a/qemu/tcg/tci.c
++++ b/qemu/tcg/tci.c
+@@ -30,6 +30,8 @@
+ #include "qemu-common.h"
+ #include "tcg/tcg.h"           /* MAX_OPC_PARAM_IARGS */
+ #include "exec/cpu_ldst.h"
++#include "exec/exec-all.h"
++__thread uintptr_t tci_tb_ptr;
+ #include "tcg/tcg-op.h"
+ 
+ /* Marker for missing code. */
+--- a/qemu/tcg/tci/tcg-target.inc.c
++++ b/qemu/tcg/tci/tcg-target.inc.c
+@@ -871,14 +871,14 @@
+ #endif
+ 
+     /* The current code uses uint8_t for tcg operations. */
+-    tcg_debug_assert(tcg_op_defs_max <= UINT8_MAX);
++    tcg_debug_assert(NB_OPS <= UINT8_MAX);
+ 
+     /* Registers available for 32 bit operations. */
+-    tcg_target_available_regs[TCG_TYPE_I32] = BIT(TCG_TARGET_NB_REGS) - 1;
++    s->tcg_target_available_regs[TCG_TYPE_I32] = BIT(TCG_TARGET_NB_REGS) - 1;
+     /* Registers available for 64 bit operations. */
+-    tcg_target_available_regs[TCG_TYPE_I64] = BIT(TCG_TARGET_NB_REGS) - 1;
++    s->tcg_target_available_regs[TCG_TYPE_I64] = BIT(TCG_TARGET_NB_REGS) - 1;
+     /* TODO: Which registers should be set here? */
+-    tcg_target_call_clobber_regs = BIT(TCG_TARGET_NB_REGS) - 1;
++    s->tcg_target_call_clobber_regs = BIT(TCG_TARGET_NB_REGS) - 1;
+ 
+     s->reserved_regs = 0;
+     tcg_regset_set_reg(s->reserved_regs, TCG_REG_CALL_STACK);

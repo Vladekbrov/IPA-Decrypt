@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>IPA 解密</string>
+	<key>CFBundleName</key>
+	<string>IPA 解密</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>允许同一局域网内的设备下载你选择分享的 IPA。</string>
+</dict>
+</plist>

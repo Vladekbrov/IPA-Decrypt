@@ -1,0 +1,21 @@
+{
+  "version": "QEMU 5.0.0",
+  "license": "GPL-2.0-or-later",
+  "files": [
+    {
+      "path": "apps/ios/Tools/ipatool/unicorn/tci/tcg/tci.c",
+      "url": "https://raw.githubusercontent.com/qemu/qemu/v5.0.0/tcg/tci.c",
+      "sha256": "35796a4f3ee883fdfb7ea25ced049544bf87fa1c42c6c4f99f2cf179d0a1bb39"
+    },
+    {
+      "path": "apps/ios/Tools/ipatool/unicorn/tci/tcg/tci/tcg-target.h",
+      "url": "https://raw.githubusercontent.com/qemu/qemu/v5.0.0/tcg/tci/tcg-target.h",
+      "sha256": "9440020dbbef4b25dbfc8e6aef4fd1e6b6fbe301994af432bafe7da579fb5638"
+    },
+    {
+      "path": "apps/ios/Tools/ipatool/unicorn/tci/tcg/tci/tcg-target.inc.c",
+      "url": "https://raw.githubusercontent.com/qemu/qemu/v5.0.0/tcg/tci/tcg-target.inc.c",
+      "sha256": "4c63d656f87b8a15f2b7828b24530c0b5f31f9d6fde932e4a6364a4a666296eb"
+    }
+  ]
+}

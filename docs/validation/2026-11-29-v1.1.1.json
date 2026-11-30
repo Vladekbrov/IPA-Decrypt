@@ -1,0 +1,28 @@
+{
+  "release": "v1.1.1",
+  "ios": {
+    "version": "1.0.5",
+    "build": "6",
+    "minimum_os": "16.0",
+    "device_release_build": "passed",
+    "simulator_build": "passed; arm64",
+    "native_picker_ui": {
+      "system": "iOS 26.3 Simulator",
+      "device": "iPhone 17 Pro",
+      "local_ipa_selection_and_import": "passed; original saved and one processing record visible",
+      "credential_selection_and_import": "passed; synthetic 16-byte file saved",
+      "cancel_and_reopen": "passed",
+      "invalid_credential_file_rejection": "passed; saved credential count unchanged",
+      "source_bytes_preserved": "passed"
+    }
+  },
+  "issue": "https://github.com/Re13orn/IPA-Decrypt/issues/2",
+  "limits": [
+    "Reported iPhone 16 Pro Max / iOS 27.0.1 hardware was unavailable; exact-device confirmation remains pending.",
+    "No real Apple account, real credential extraction or real IPA decryption performed in this regression."
+  ],
+  "macos": {
+    "version": "1.1.0",
+    "status": "unchanged; package retained under v1.1.0"
+  }
+}
